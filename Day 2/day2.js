@@ -1,58 +1,7 @@
 const fs = require("fs");
 const input = fs.readFileSync("./day2input.txt", "utf-8").split("\n");
 
-const colours = {
-  r: {
-    o: 1,
-    y: 2,
-    g: 3,
-    b: 4,
-    v: 5,
-    r: 6,
-  },
-  o: {
-    o: 6,
-    y: 1,
-    g: 2,
-    b: 3,
-    v: 4,
-    r: 5,
-  },
-  y: {
-    o: 5,
-    y: 6,
-    g: 1,
-    b: 2,
-    v: 3,
-    r: 4,
-  },
-  g: {
-    o: 4,
-    y: 5,
-    g: 6,
-    b: 1,
-    v: 2,
-    r: 3,
-  },
-  b: {
-    o: 3,
-    y: 4,
-    g: 5,
-    b: 6,
-    v: 1,
-    r: 2,
-  },
-  v: {
-    o: 2,
-    y: 3,
-    g: 4,
-    b: 5,
-    v: 6,
-    r: 1,
-  },
-};
-
-const solvePartOne = (splitInput) => {
+const solvePartOne = (splitInput, colours) => {
   let total = 0;
   let currentLetter = "r";
   for (let i = 0; i < splitInput.length; i++) {
@@ -62,10 +11,50 @@ const solvePartOne = (splitInput) => {
   return total;
 };
 
+const buildColoursMap = () => {
+  const coloursLetter = "roygbv";
+  let coloursLetterSplit = coloursLetter.split("");
+  const coloursLetterLength = coloursLetterSplit.length;
+  const coloursMap = {};
+
+  for (let i = 0; i < coloursLetterLength; i++) {
+    const firstLetter = coloursLetterSplit[0];
+    coloursMap[firstLetter] = {};
+    coloursLetterSplit.push(firstLetter);
+    coloursLetterSplit.shift();
+    for (let j = 0; j < coloursLetterLength; j++) {
+      coloursMap[firstLetter][coloursLetterSplit[j]] = j + 1;
+    }
+  }
+
+  return coloursMap;
+};
+
+function getFrequency(splitInput) {
+  let hash = {};
+  for (const char of splitInput) {
+    hash[char] = (hash[char] || 0) + 1;
+  }
+  return hash;
+}
+
+const rearrangeProgram = (splitInput) => {
+  const mapOfProgramLetters = {};
+};
+
+const solvePartTwo = (splitInput, coloursMap, letterFrequency) => {
+  const rearrangedInput = rearrangeProgram(splitInput);
+  return solvePartOne(rearrangedInput, coloursMap);
+};
+
 const solveDayOne = (input) => {
   const splitInput = input[0].split("");
-  const partOne = solvePartOne(splitInput);
+  const coloursMap = buildColoursMap();
+  const partOne = solvePartOne(splitInput, coloursMap);
+  const letterFrequency = getFrequency(splitInput);
+  const partTwo = solvePartTwo(splitInput, coloursMap, letterFrequency);
   return partOne;
 };
 
+// console.log(buildColoursMap());
 console.log(solveDayOne(input));
