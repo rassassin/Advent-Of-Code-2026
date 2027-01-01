@@ -33,9 +33,8 @@ const buildColoursMap = () => {
 function getFrequency(splitInput) {
   let hash = {};
   for (const char of splitInput) {
-    hash[char] = (hash[char] || 0) + 1;
+    hash[char] = (hash[char] || "") + char;
   }
-  //   console.log(hash);
   return hash;
 }
 
@@ -43,7 +42,7 @@ const rearrangeProgram = (splitInput, coloursMap) => {
   const letterFrequency = getFrequency(splitInput);
   let keysSortedByValue = {};
   let currentLetter = "r";
-  let newOrderOfLetters = ["r"];
+  let newOrderOfLetters = [];
 
   for (const [key] of Object.entries(coloursMap)) {
     keysSorted = Object.keys(coloursMap[key]).sort((a, b) => coloursMap[key][b] - coloursMap[key][a]);
@@ -52,7 +51,9 @@ const rearrangeProgram = (splitInput, coloursMap) => {
 
   for (let [letter, count] of keysSortedByValue[currentLetter]) {
     if (letterFrequency[letter]) {
-      newOrderOfLetters.push([letter, letterFrequency[letter]]);
+      const splitLetter = letterFrequency[letter].split("");
+      console.log(splitLetter);
+      newOrderOfLetters.push(...splitLetter);
       currentLetter = letter;
       delete letterFrequency[letter];
     }
@@ -64,8 +65,7 @@ const rearrangeProgram = (splitInput, coloursMap) => {
 
 const solvePartTwo = (splitInput, coloursMap) => {
   const rearrangedInput = rearrangeProgram(splitInput, coloursMap);
-  //   console.log(keysSorted);
-  //   return solvePartOne(rearrangedInput, coloursMap);
+  return solvePartOne(rearrangedInput, coloursMap);
 };
 
 const solveDayOne = (input) => {
@@ -73,7 +73,7 @@ const solveDayOne = (input) => {
   const coloursMap = buildColoursMap();
   const partOne = solvePartOne(splitInput, coloursMap);
   const partTwo = solvePartTwo(splitInput, coloursMap);
-  return partOne;
+  return { partOne, partTwo };
 };
 
 // console.log(buildColoursMap());
